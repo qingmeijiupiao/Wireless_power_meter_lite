@@ -17,6 +17,7 @@
 #include "DENGB12.h"
 #include "DENGB16.h"
 #include "DENGB20.h"
+#include "config/display_config.h"
 #include "current_calibration.h"
 #include "energy_meter.h"
 #include "espnow_link.h"
@@ -63,6 +64,19 @@ void format_duration(char* line, size_t line_size, const char* prefix, uint64_t 
              static_cast<uint64_t>(total_seconds / 3600),
              static_cast<uint64_t>((total_seconds / 60) % 60),
              static_cast<uint64_t>(total_seconds % 60));
+}
+
+void draw_current_arrow(bool points_right) {
+    constexpr uint16_t x = 7;
+    constexpr uint16_t y = 31;
+    constexpr uint8_t heights[] = {4, 4, 4, 4, 4, 4, 4, 10, 8, 6, 4, 2};
+    ST7735::color_t badge_green;
+    badge_green.set_color_raw(0x1FCA);
+    ST7735::fill_rect(x, 28, 13, 15, badge_green);
+    for (uint8_t index = 0; index < sizeof(heights); ++index) {
+        const uint16_t column = x + (points_right ? index : sizeof(heights) - 1 - index);
+        ST7735::fill_rect(column, y + (10 - heights[index]) / 2, 1, heights[index], ST7735::WHITE);
+    }
 }
 
 } // namespace
@@ -143,6 +157,10 @@ void DashboardPage::render(RenderMode mode) {
     };
 
     draw_static_layout();
+    if (global_state.current_uA != 0) {
+        // Keep the arrow pointed toward the physical terminal when the display is rotated.
+        draw_current_arrow((global_state.current_uA < 0) != ui_config_get_rotation_180());
+    }
     draw_measurements();
     draw_uptime();
     draw_output_state();
