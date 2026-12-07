@@ -158,8 +158,8 @@ void DashboardPage::render(RenderMode mode) {
 
     draw_static_layout();
     if (global_state.current_uA != 0) {
-        // Keep the arrow pointed toward the physical terminal when the display is rotated.
-        draw_current_arrow((global_state.current_uA < 0) != ui_config_get_rotation_180());
+        // At 0°, positive current points right on Lite. Invert the screen coordinates at 180°.
+        draw_current_arrow((global_state.current_uA > 0) != ui_config_get_rotation_180());
     }
     draw_measurements();
     draw_uptime();
