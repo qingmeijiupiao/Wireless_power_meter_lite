@@ -21,7 +21,7 @@ sequenceDiagram
 | 区域 | 数据来源 | 单位/行为 |
 |---|---|---|
 | 电压 | `GlobalState::voltage_mV` | mV 转 V，显示 3 位小数 |
-| 电流 | `GlobalState::current_uA` | 数值取绝对值，μA 转 A。绿色 `A` 图标在有电流时显示指向实际端子的白色箭头，零电流显示 `A` |
+| 电流 | `GlobalState::current_uA` | 数值取绝对值，μA 转 A。绿色 `A` 图标在有电流时显示指向实际端子的深紫色箭头，零电流显示 `A` |
 | 功率 | 电压 × 电流 | 实时计算 W |
 | 温度 | `board_temperature` | 0.01℃ 转 ℃ |
 | 输出 | `flags.output_enabled` | 开/关图标 |

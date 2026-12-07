@@ -70,12 +70,13 @@ void draw_current_arrow(bool points_right) {
     constexpr uint16_t x = 7;
     constexpr uint16_t y = 31;
     constexpr uint8_t heights[] = {4, 4, 4, 4, 4, 4, 4, 10, 8, 6, 4, 2};
+    const ST7735::color_t arrow_purple(0x5B167F);
     ST7735::color_t badge_green;
     badge_green.set_color_raw(0x1FCA);
     ST7735::fill_rect(x, 28, 13, 15, badge_green);
     for (uint8_t index = 0; index < sizeof(heights); ++index) {
         const uint16_t column = x + (points_right ? index : sizeof(heights) - 1 - index);
-        ST7735::fill_rect(column, y + (10 - heights[index]) / 2, 1, heights[index], ST7735::WHITE);
+        ST7735::fill_rect(column, y + (10 - heights[index]) / 2, 1, heights[index], arrow_purple);
     }
 }
 
