@@ -1,11 +1,11 @@
 esp_toml_version = 1.0
-version = "0.12.0"
-published_at = "2026-10-05T12:23:25Z"
+version = "0.13.0"
+published_at = "2026-12-07T17:46:39Z"
 
 [firmware]
-app = "Wireless_power_meter_lite_app_v0.12.0.bin"
-app_size = 1302816
-app_url = "https://cdn.jsdelivr.net/gh/qingmeijiupiao/Wireless_power_meter_lite@b7d4bed4a7403712243e4a62ee31304c3c77b216/firmware/v0.12.0/Wireless_power_meter_lite_app_v0.12.0.bin"
-merged = "Wireless_power_meter_lite_merged_v0.12.0.bin"
-merged_size = 1433888
-merged_url = "https://cdn.jsdelivr.net/gh/qingmeijiupiao/Wireless_power_meter_lite@b7d4bed4a7403712243e4a62ee31304c3c77b216/firmware/v0.12.0/Wireless_power_meter_lite_merged_v0.12.0.bin"
+app = "Wireless_power_meter_lite_app_v0.13.0.bin"
+app_size = 1303136
+app_url = "https://cdn.jsdelivr.net/gh/qingmeijiupiao/Wireless_power_meter_lite@72e275e34c27c5ea80944a4b1158b959eb6d8368/firmware/v0.13.0/Wireless_power_meter_lite_app_v0.13.0.bin"
+merged = "Wireless_power_meter_lite_merged_v0.13.0.bin"
+merged_size = 1434208
+merged_url = "https://cdn.jsdelivr.net/gh/qingmeijiupiao/Wireless_power_meter_lite@72e275e34c27c5ea80944a4b1158b959eb6d8368/firmware/v0.13.0/Wireless_power_meter_lite_merged_v0.13.0.bin"
